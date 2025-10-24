@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Visualizador 3D de Imagens</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-event-set-component@5.0.1/dist/aframe-event-set-component.min.js"></script>
+</head>
+<body>
+  <a-scene background="color: #001F3F" vr-mode-ui="enabled: true">
+
+    <!-- Assets -->
+    <a-assets>
+      <img id="imagem1" src="imagem1.jpg">
+      <img id="imagem2" src="imagem2.jpg">
+      <img id="imagem3" src="imagem3.jpg">
+      <audio id="clickAudio" src="som.mp3"></audio>
+    </a-assets>
+
+    <!-- Câmera + cursor -->
+    <a-entity camera look-controls position="0 1.6 0">
+      <a-entity cursor="rayOrigin: mouse"
+                raycaster="objects: .clickable"
+                geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02"
+                material="color: black; shader: flat">
+      </a-entity>
+    </a-entity>
+
+    <!-- Chão castanho -->
+    <a-plane rotation="-90 0 0" width="20" height="20" color="#8B4513"></a-plane>
+
+    <!-- Tela maior -->
+    <a-plane id="screen" position="0 2 -4" width="6" height="3" material="shader: flat; src: #imagem1"></a-plane>
+
+    <!-- Legenda abaixo da tela -->
+    <a-text id="caption" value="Flor" position="0 0.2 -4" align="center" color="#000" width="4"></a-text>
+
+    <!-- Botões em coluna no lado direito virados para a câmera -->
+    <a-box class="clickable" pointer-events="auto" position="3 0.5 -2" rotation="0 -45 0" depth="0.2" height="0.4" width="0.8" color="#800080"
+           event-set__enter="_event: mouseenter; color: #A020F0"
+           event-set__leave="_event: mouseleave; color: #800080"
+           event-set__mousedown="_event: mousedown; scale: 0.9 0.9 0.9"
+           event-set__mouseup="_event: mouseup; scale: 1 1 1">
+      <a-text value="Flor" align="center" position="0 0 0.15" color="#FFF"></a-text>
+    </a-box>
+
+    <a-box class="clickable" pointer-events="auto" position="3 1 -2" rotation="0 -45 0" depth="0.2" height="0.4" width="0.8" color="#008000"
+           event-set__enter="_event: mouseenter; color: #00FF00"
+           event-set__leave="_event: mouseleave; color: #008000"
+           event-set__mousedown="_event: mousedown; scale: 0.9 0.9 0.9"
+           event-set__mouseup="_event: mouseup; scale: 1 1 1">
+      <a-text value="Ramos" align="center" position="0 0 0.15" color="#FFF"></a-text>
+    </a-box>
+
+    <a-box class="clickable" pointer-events="auto" position="3 1.5 -2" rotation="0 -45 0" depth="0.2" height="0.4" width="0.8" color="#FF0000"
+           event-set__enter="_event: mouseenter; color: #FF6347"
+           event-set__leave="_event: mouseleave; color: #FF0000"
+           event-set__mousedown="_event: mousedown; scale: 0.9 0.9 0.9"
+           event-set__mouseup="_event: mouseup; scale: 1 1 1">
+      <a-text value="Bola" align="center" position="0 0 0.15" color="#FFF"></a-text>
+    </a-box>
+
+    <!-- Som de clique -->
+    <a-entity id="clickSound" sound="src: #clickAudio"></a-entity>
+
+    <script>
+      const screen = document.querySelector('#screen');
+      const caption = document.querySelector('#caption');
+      const clickSound = document.querySelector('#clickSound');
+
+      const media = {
+        'Flor': { src: '#imagem1', caption: 'Flor' },
+        'Ramos': { src: '#imagem2', caption: 'Ramos' },
+        'Bola': { src: '#imagem3', caption: 'Bola' }
+      };
+
+      function changeMedia(label) {
+        screen.setAttribute('material', `shader: flat; src: ${media[label].src}`);
+        caption.setAttribute('value', media[label].caption);
+        clickSound.components.sound.playSound();
+      }
+
+      document.querySelectorAll('.clickable').forEach(button => {
+        const label = button.querySelector('a-text').getAttribute('value');
+        button.addEventListener('click', () => changeMedia(label));
+      });
+    </script>
+
+  </a-scene>
+</body>
+</html>
+
+
+
