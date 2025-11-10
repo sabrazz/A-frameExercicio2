@@ -9,7 +9,6 @@
 <body>
   <a-scene background="color: #001F3F" vr-mode-ui="enabled: true">
 
-    <!-- Assets -->
     <a-assets>
       <img id="imagem1" src="imagem1.jpg">
       <img id="imagem2" src="imagem2.jpg">
@@ -17,25 +16,29 @@
       <audio id="clickAudio" src="som.mp3"></audio>
     </a-assets>
 
-    <!-- Câmera + cursor -->
-    <a-entity camera look-controls position="0 1.6 0">
-      <a-entity cursor="rayOrigin: mouse"
-                raycaster="objects: .clickable"
-                geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02"
-                material="color: black; shader: flat">
+    
+    <a-entity id="rig" position="0 1.6 0">
+     
+      <a-entity camera look-controls wasd-controls></a-entity>
+
+      <a-entity id="mouseCursor"
+                cursor="rayOrigin: mouse"
+                raycaster="objects: .clickable">
       </a-entity>
+
+      
+      <a-entity laser-controls="hand: left" raycaster="objects: .clickable"></a-entity>
+      <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
     </a-entity>
 
-    <!-- Chão castanho -->
     <a-plane rotation="-90 0 0" width="20" height="20" color="#8B4513"></a-plane>
 
-    <!-- Tela maior -->
+    
     <a-plane id="screen" position="0 2 -4" width="6" height="3" material="shader: flat; src: #imagem1"></a-plane>
 
-    <!-- Legenda abaixo da tela -->
     <a-text id="caption" value="Flor" position="0 0.2 -4" align="center" color="#000" width="4"></a-text>
 
-    <!-- Botões em coluna no lado direito virados para a câmera -->
+    
     <a-box class="clickable" pointer-events="auto" position="3 0.5 -2" rotation="0 -45 0" depth="0.2" height="0.4" width="0.8" color="#800080"
            event-set__enter="_event: mouseenter; color: #A020F0"
            event-set__leave="_event: mouseleave; color: #800080"
@@ -60,7 +63,6 @@
       <a-text value="Bola" align="center" position="0 0 0.15" color="#FFF"></a-text>
     </a-box>
 
-    <!-- Som de clique -->
     <a-entity id="clickSound" sound="src: #clickAudio"></a-entity>
 
     <script>
